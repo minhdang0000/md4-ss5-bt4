@@ -7,13 +7,15 @@ spring:
     web-application-type: reactive
   cloud:
     gateway:
-      routes:
-        - id: customer-service-route
-          uri: http://localhost:8081
-          predicates:
-              - Path=/api/v1/customers/**
-          filters:
-            -AddResponseHeader=X-System-Name, Api-Gateway-System
+      server:
+        webflux:
+          routes:
+            - id: customer-service-route
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/v1/customers/**
+              filters:
+                - AddResponseHeader=X-System-Name, Api-Gateway-System
 
 server:
   port: 8079
