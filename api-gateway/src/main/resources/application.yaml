@@ -12,21 +12,8 @@ spring:
           uri: http://localhost:8081
           predicates:
               - Path=/api/v1/customers/**
-       # biến đổi danh sach service id từ eureka server về thành in thường
-#          routes:
-#            - id: department-service
-#              uri: lb://department-service
-#              predicates:
-#                - Path=/api/v1/departments/**
-#              filters:
-#                - AddRequestHeader=X-Source, gateway
-#                - AddResponseHeader=X-Handled-By, edge-gateway
-#            - id:
-#              uri:
-#              predicates:
-#                - Path=
-#              filters:
-#            -
+          filters:
+            -AddResponseHeader=X-System-Name, Api-Gateway-System
 
 server:
   port: 8079

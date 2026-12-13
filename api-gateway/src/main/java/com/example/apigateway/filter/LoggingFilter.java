@@ -14,9 +14,9 @@ public class LoggingFilter implements GatewayFilter, Ordered {
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
-        String path = exchange.getRequest().getURI().getPath();
-        log.info("Incoming request to: {}", path);
-        return chain.filter(exchange);
+        return chain.filter(exchange).then(Mono.fromRunnable(() -> {
+            exchange.getResponse().getHeaders().add("X-System-Name", "Api-Gateway-System");
+        }));
     }
 
     @Override
